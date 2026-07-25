@@ -1,24 +1,16 @@
 #include "drivers/video.h"
-#include "drivers/keyboard.h"
-#include "user/shell.h"
+#include "shell.h"
 
-
-void kernel_main()
+void kernel_main(void)
 {
-
     clear_screen();
-
-
-    print("Starting MYOS...");
+    print("Helix CLI");
     newline();
-
+    newline();
 
     shell();
 
-
-    while(1)
-    {
-
+    for (;;) {
+        __asm__ volatile ("hlt");
     }
-
 }
